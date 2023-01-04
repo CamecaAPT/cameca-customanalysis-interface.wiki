@@ -1,3 +1,13 @@
+## Diagram
+* Extension Loader: The component of AP Suite responsible for dynamically loading the extension DLLs and dependencies into an dedicated [AssemblyLoadContext](https://learn.microsoft.com/en-us/dotnet/api/system.runtime.loader.assemblyloadcontext?view=net-6.0)
+* AP Suite: The main application
+* IoC Container: The inversion of control container instance provided by the Prism framework. Types are registered for later resolution and dependency injection.
+* Extension Registry: The internal implementation of the IExtensionRegistry interface. The implemented instances is the responsibility of AP Suite. The public interface allows extension components to access the instance using the IoC Container to register extension views.
+* Module: A public implementation of IModule that AP Suite uses as the entry point for registering and initializing the the extension.
+* Extension: The extension assembly (DLL) and dependencies. This should expose at least one public type implementing IModule.
+
+Extension Loader, AP Suite, IoC Container, and Extension Registry are all components of the main AP Suite process. Module and Extension are components of the extension DLL and are loaded in a separate AssemblyLoadContext. The IoC container is available to the extension to so that access to the AP Suite internal implementations of the public interfaces can be accessed.
+
 ```mermaid
 sequenceDiagram
 participant L as Extension Loader
