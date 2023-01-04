@@ -2,7 +2,7 @@
 Communication between AP Suite and extensions is mainly facilitated through a common [Prism Event Aggregator](https://prismlibrary.com/docs/event-aggregator.html). Each event defined in this API is a subclass of a [PubSubEvent](https://prismlibrary.com/docs/event-aggregator.html#pubsubevent).
 This event pattern has weak references by defaults and supports loose coupling between the main application and extensions.
 
-### Support
+### Support Status
 AP Suite 6.3.0 does not yet support all events defined in this interface.
 
 Support for interaction and manipulation of analysis trees is defined in this API, but support was not able to be included in AP Suite 6.3.0. As of this release, there is almost no support for any events targeting analysis trees. CAMECA will continue to improve event support in future releases to extend the functionality of the custom analysis API.
