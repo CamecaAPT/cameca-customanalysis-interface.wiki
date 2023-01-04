@@ -1,7 +1,6 @@
-# Events
-
 ## Overview
-
+Communication between AP Suite and extensions is mainly facilitated through a common [Prism Event Aggregator](https://prismlibrary.com/docs/event-aggregator.html). Each event defined in this API is a subclass of a [PubSubEvent](https://prismlibrary.com/docs/event-aggregator.html#pubsubevent).
+This event pattern has weak references by defaults and supports loose coupling between the main application and extensions.
 
 ### Support
 AP Suite 6.3.0 does not yet support all events defined in this interface.
