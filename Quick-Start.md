@@ -9,11 +9,14 @@ CAMECA has publish a few templates to help users quickly get started developing 
 <details>
 <summary>More Details</summary>
 
+---
 The [dotnet new](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-new) is the .NET CLI templating system. This command installs additional templates for future use from the CAMECA Extension Templates package that is hosted in a NuGet feed on myget.org.
 
 You should see the following line as part of the output: `Success: Cameca.Extensions.Templates installed the following templates:`
 
 At this point, you can additionally run `dotnet new list` to see all available templates.
+
+---
 </details>
 
 ### Create a Project
@@ -21,9 +24,12 @@ Open Visual Studio 2022. From the staring window, select _Create a new project_.
 <details>
 <summary>Tab View Template</summary>
 
+---
 The _Tab View_ template creates a basic custom analysis with a very basic display. It allows selecting from a small number of elements to display your analysis data, and each element is displayed in a separate tab. It has a property grid to customize analysis parameters and a run button that is used to trigger the analysis. The advantages of using this template is that it provides the simplest way of getting started on creating extensions, as it does not required extra code to define the user interface. The downside is that it is much more restrictive regarding how it can be customized.
 
 For more complex requirements for displaying data, a _Standard_ analysis is more appropriate. However, the standard template will require more code and will expect use of [XAML](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/xaml/?view=netdesktop-6.0) for defining the analysis user interface.
+
+---
 </details>
 
 Enter a name for your project and choose a location on your local computer to store your source code files. It will be generally good practice to follow [.NET Naming Conventions](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/naming-guidelines). I suggest capitalized words with no spaces. Periods can be used to represent things such as organization or higher level projects. (e.g. Cameca.Extensions.Templates)
@@ -50,11 +56,14 @@ The templates are designed such that they can be compiled and run in AP Suite ou
 <details>
 <summary>More Information</summary>
 
+---
 These instructions assume that AP Suite has been installed per CAMECA recommended instructions and has all default options.
 
 The default location that AP Suite looks for extension is "%LOCALAPPDATA%\CAMECA\AP Suite\Extensions". When Visual Studio builds your extension project, it is configured to place the output files directly in this location. Double click on the Project in the Solution Explorer panel to open up the *.csproj configuration file. You can see the line `<OutputPath>$(LOCALAPPDATA)\CAMECA\AP Suite\Extensions\$(AssemblyName)</OutputPath>` that controls this.
 
 The template includes a Properties/launchSettings.json file that defines what is launched with the extension is run. See Debug -> {Project Name} Debug Properties. The first options should be _Launch AP Suite_ and it starts the AP Suite executable assuming it was installed in the default per-user location. If your AP Suite was installed per-machine or the location was changed during installation, the path will need to be updated here.
+
+---
 </details>
 
 Open up an analysis of your choice. Right click on the Top-Level Node or on and ROI, and from the _Custom Analysis_ submenu you should now see your "Ion Count" analysis. Select and create an instance of this analysis. Enter a name and click OK. You should have a mostly empty screen with a run button in the upper left corner and an empty properties view below.
