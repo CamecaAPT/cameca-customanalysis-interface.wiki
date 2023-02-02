@@ -1,0 +1,1 @@
+This guide will walk you through getting started creating your first custom analysis for CAMECA AP Suite. By the end of this guide, you should have a functional extension that can be loaded into AP Suite. To keep it very simple, we will be implementing a simple ion count analysis that will display a table containing the outputs of each ions.
