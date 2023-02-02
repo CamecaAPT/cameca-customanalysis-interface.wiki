@@ -42,3 +42,17 @@ Enter additional information and select custom template options.
 Enter your name under Authors, and enter a brief description such as "An analysis to display the current ion counts". Display name will be used by the template to set the extension display information. This will be what is displayed in the analysis tree menu when creating an instance of this analysis and on headers for analysis displays. If no information is entered, the project name will be used. We will enter "Ion Counts".
 
 The checkboxes below add additional optional components to the project. To keep our first extension simple, we will leave all of these unchecked.
+
+Click create and the template will create your extension project.
+
+### Test out the extension
+The templates are designed such that they can be compiled and run in AP Suite out of the box. Lets try it now. Select Build -> Build Solution. The template is configured so that when built in the default _Debug_ configuration, the output files are placed in the default location that AP Suite looks for extensions. Now select Debug -> Start Debugging and AP Suite will launch, and it will load the extension on startup.
+<details>
+<summary>More Information</summary>
+
+These instructions assume that AP Suite has been installed per CAMECA recommended instructions and has all default options.
+
+The default location that AP Suite looks for extension is "%LOCALAPPDATA%\CAMECA\AP Suite\Extensions". When Visual Studio builds your extension project, it is configured to place the output files directly in this location. Double click on the Project in the Solution Explorer panel to open up the *.csproj configuration file. You can see the line `<OutputPath>$(LOCALAPPDATA)\CAMECA\AP Suite\Extensions\$(AssemblyName)</OutputPath>` that controls this.
+
+The template includes a Properties/launchSettings.json file that defines what is launched with the extension is run. See Debug -> {Project Name} Debug Properties. The first options should be _Launch AP Suite_ and it starts the AP Suite executable assuming it was installed in the default per-user location. If your AP Suite was installed per-machine or the location was changed during installation, the path will need to be updated here.
+</details>
