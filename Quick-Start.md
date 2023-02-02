@@ -2,7 +2,7 @@ This guide will walk you through getting started creating your first custom anal
 
 ### Required software setup
 1. Ensure that either AP Suite 6.3.0+ or IVAS 6.3.0+ are installed and licensed. See [www.atomprobe.com](https://www.atomprobe.com/keyaptlinks/apsuite6) for download or contact CAMECA for more assistance if necessary.
-2. Ensure that Visual Studio 2022 is installed.  Download at [visualstudio.microsoft.com](https://visualstudio.microsoft.com/vs/community/). Community edition is free and sufficient for extension development. During installation, ensure that the ".NET desktop development" workload is installed.
+2. Ensure that Visual Studio 2022 is installed.  Download at [visualstudio.microsoft.com](https://visualstudio.microsoft.com/vs/community/). Community edition is free and sufficient for extension development. During installation, ensure that the _.NET desktop development_ workload is installed.
 
 ### Install templates
 CAMECA has publish a few templates to help users quickly get started developing AP Suite extensions. To install the template package, open a command terminal (PowerShell or Command Prompt) and run the following. `dotnet new --install Cameca.Extensions.Templates --nuget-source https://www.myget.org/F/cameca-extensions-dev/api/v3/index.json`.
@@ -15,3 +15,30 @@ You should see the following line as part of the output: `Success: Cameca.Extens
 
 At this point, you can additionally run `dotnet new list` to see all available templates.
 </details>
+
+### Create a Project
+Open Visual Studio 2022. From the staring window, select _Create a new project_. Scroll down or search for "AP Suite" and locate the three templates in the _Create a new project_ window. Select _AP Suite Custom Analysis (Tab View)_ and click _Next_.
+<details>
+<summary>Tab View Template</summary>
+
+The _Tab View_ template creates a basic custom analysis with a very basic display. It allows selecting from a small number of elements to display your analysis data, and each element is displayed in a separate tab. It has a property grid to customize analysis parameters and a run button that is used to trigger the analysis. The advantages of using this template is that it provides the simplest way of getting started on creating extensions, as it does not required extra code to define the user interface. The downside is that it is much more restrictive regarding how it can be customized.
+
+For more complex requirements for displaying data, a _Standard_ analysis is more appropriate. However, the standard template will require more code and will expect use of [XAML](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/xaml/?view=netdesktop-6.0) for defining the analysis user interface.
+</details>
+
+Enter a name for your project and choose a location on your local computer to store your source code files. It will be generally good practice to follow [.NET Naming Conventions](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/naming-guidelines). I suggest capitalized words with no spaces. Periods can be used to represent things such as organization or higher level projects. (e.g. Cameca.Extensions.Templates)
+We will simply call this example extension "IonCountAnalysis"
+|:warning: WARNING |
+|:-----------------|
+|Ensure that the _Place solution and project in the same directory_ option is **checked**. The template will manage the creation of both the project and solution files, and this options must be enabled for the template to create the project properly.|
+
+Click _Next_ to advance to the _Additional information_ screen.
+Enter additional information and select custom template options.
+
+|:warning: WARNING |
+|:-----------------|
+|The Authors and Description field are **required** to use the recommended NuGet packaging for distributing your extension. Due to template limitations, the fields cannot be enforced to be required on this screen, but ensure that they are populated with some value.|
+
+Enter your name under Authors, and enter a brief description such as "An analysis to display the current ion counts". Display name will be used by the template to set the extension display information. This will be what is displayed in the analysis tree menu when creating an instance of this analysis and on headers for analysis displays. If no information is entered, the project name will be used. We will enter "Ion Counts".
+
+The checkboxes below add additional optional components to the project. To keep our first extension simple, we will leave all of these unchecked.
