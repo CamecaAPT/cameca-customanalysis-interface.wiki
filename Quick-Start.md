@@ -98,3 +98,9 @@ We create a list for the rows. Then we ask `ionData` for the ion types and count
 Iterating through this dictionary, we'll create new row objects for display and add them to our list.
 
 Finally, we tell the `viewBuilder` to add a new table. The title should be "Ion Counts", and we provide it with a collection where each item will be a row. The properties of this item define the columns in the table.
+
+### Finished
+Build the project again. New output files will replace the old copies in the extension directory. Start the debugger again as before to launch AP Suite.
+Open an analysis tree and add the custom analysis once more. This time, when you click "Run" you should see a table added to the main blanks screen with a column for Name and for Count. As a bonus, try setting a breakpoint back in Visual Studio in the Run method by selecting a line and using Debug -> Toggle Breakpoint or pressing F9. Now try clicking the Run button in AP Suite again. The program will now be paused on the line you selected and you can use the powerful Visual Studio debugger tools to inspect current variables and more. Getting familiar with using the debugger will make development of extension substantially easier.
+
+Congratulations, you have created your first AP Suite extension! This barely scratches the surface of what can be accomplished with this new extension infrastructure. Consider exploring the other templates, browsing through other repositories on the organization GitHub, and familiarizing yourself with information in this wiki as it is added. We can't wait to see what tools and functionality you will create!
