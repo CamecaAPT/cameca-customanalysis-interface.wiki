@@ -56,3 +56,45 @@ The default location that AP Suite looks for extension is "%LOCALAPPDATA%\CAMECA
 
 The template includes a Properties/launchSettings.json file that defines what is launched with the extension is run. See Debug -> {Project Name} Debug Properties. The first options should be _Launch AP Suite_ and it starts the AP Suite executable assuming it was installed in the default per-user location. If your AP Suite was installed per-machine or the location was changed during installation, the path will need to be updated here.
 </details>
+
+Open up an analysis of your choice. Right click on the Top-Level Node or on and ROI, and from the _Custom Analysis_ submenu you should now see your "Ion Count" analysis. Select and create an instance of this analysis. Enter a name and click OK. You should have a mostly empty screen with a run button in the upper left corner and an empty properties view below.
+
+### Implementation
+Close AP Suite and return to Visual Studio. Now that we know the extension runs, let's implement a very simply analysis.
+
+In the Solution Explorer panel, you should have a IonCountAnalysisAnalysis.cs (you may not want to name your projects with an "Analysis" suffix, or perhaps change the name of this file).
+
+There is an empty Run method that we need to fill in. In this simplified template, there are three input parameters. IIonData is the main source of information about the currently selected ions (either all information, or limited if the analysis is applied to an interface subgroup or ROI). The options class is another file that you can use to expose parameters to control the analysis when running in AP Suite. We will not be using it for this example. Finally, the IViewBuilder is the special parameter for the Tab View template that provides a method of creating simply displays without more complicated user interface definition markup.
+
+We'll first make a simply class to represent rows in our table.
+```csharp
+public class IonCountRow
+{
+    public string Name { get; }
+    public ulong Count { get; }
+
+    public IonCountRow(string name, ulong count)
+    {
+        Name = name;
+        Count = count;
+    }
+}
+```
+
+Then update the run method with the following code.
+```csharp
+public void Run(IIonData ionData, IonCountAnalysisOptions options, IViewBuilder viewBuilder)
+{
+    var ionCountRows = new List<IonCountRow>();
+    foreach (var (ionTypInfo, count) in ionData.GetIonTypeCounts())
+    {
+        var row = new IonCountRow(ionTypInfo.Name, count);
+        ionCountRows.Add(row);
+    }
+    viewBuilder.AddTable("Ion Counts", ionCountRows);
+}
+```
+We create a list for the rows. Then we ask `ionData` for the ion types and counts.
+Iterating through this dictionary, we'll create new row objects for display and add them to our list.
+
+Finally, we tell the `viewBuilder` to add a new table. The title should be "Ion Counts", and we provide it with a collection where each item will be a row. The properties of this item define the columns in the table.
