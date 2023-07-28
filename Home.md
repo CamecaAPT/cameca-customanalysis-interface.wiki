@@ -1,4 +1,4 @@
-To help with the basics of create an extension, try the [Quick Start](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Quick-Start) guide.
+To help with the basics of creating an extension, try the [Quick Start](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Quick-Start) guide.
 
 * [Events](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Events)
 * [IonData](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/IonData)
