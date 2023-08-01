@@ -1,4 +1,3 @@
-# Properties Panel
 The properties panel allows for streamlined access to simple user input.
 ## General Usage
 Generally, there are three main parts to creating an entry in the property panel. 
