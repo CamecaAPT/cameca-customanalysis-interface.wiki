@@ -13,7 +13,7 @@ Availability of other sections is dependent upon inclusion in the APT file at th
 | ApexZ | "zApex" | Apex (nm) | nm | float |
 | CorrectedTimeOfFlight | "tofc" | Corrected Time of Flight (ns) | ns | float |
 | DetectionRate | "erate" | Detection Rate (%/100) | %/100 | float |
-| DetectorCoordinates | "Detector Coordinates" | Detector Coordinates (mm) | mm | System.Numerics.Vector2 |
+| DetectorCoordinates | "Detector Coordinates" | Detector Coordinates (mm) | mm | [Vector2](https://learn.microsoft.com/en-us/dotnet/api/system.numerics.vector2) |
 | DetectorX | "XDet_mm" | Detector X (mm) | mm | float |
 | DetectorY | "YDet_mm" | Detector Y (mm) | mm | float |
 | ElapsedTime | "tElapsed" | Elapsed Time (s) | s | float |
@@ -29,7 +29,7 @@ Availability of other sections is dependent upon inclusion in the APT file at th
 | Mass | "Mass" | Mass to Charge State Ratio (Da) | Da | float |
 | Multiplicity | "Multiplicity" | Representation of Ions Per Pulse | | int | Contains the total number of recorded ion events for for a given pulse. Normally `1`, but for a sequence of records for a pulse with multiple recorded ions, the first ion record will have the total number of ions measures in that pulse, while the remaining records for that pulse will be `0`. <br/>Example: For 5 sequential pulses, the following number of ions were recorded per pulse: `{ 1, 1, 2, 3, 1 }`. This gives a total of 8 ions recorded over the 5 pulses. `Multiplicity` will report the following values for these 8 ion records: `{ 1, 1, 2, 0, 3, 0, 0, 1 }` |
 | Noise | "Noise" | Noise (ppm/ns) | ppm/ns | float |
-| Position | "Position" | Reconstructed Position (nm) | nm | System.Numerics.Vector3 |
+| Position | "Position" | Reconstructed Position (nm) | nm | [Vector3](https://learn.microsoft.com/en-us/dotnet/api/system.numerics.vector3) |
 | Pressure | "Pres" | Pressure (torr) | torr | float |
 | Pulse | "pulse" | Pulse number | | float | Combine with `PulsePrecisionDelta` to calculate real pulse number. Cast both to doubles and sum together. `double realPulseNumber = (double)Pulse + (double)PulsePrecisionDelta` |
 | PulseDelta | "Pulse Delta" | Delta Pulse is the number of pulses since the last event | | int |
