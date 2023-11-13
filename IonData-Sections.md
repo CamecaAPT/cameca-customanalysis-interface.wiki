@@ -7,8 +7,8 @@ IonType is computed based on the current ranges of an analysis set in IVAS. Whil
 Availability of other sections is dependent upon inclusion in the APT file at the time of reconstruction.
 
 ## Section Information
-| [IonDataSectionName](https://github.com/CamecaAPT/cameca-customanalysis-interface/blob/main/Cameca.CustomAnalysis.Interface/Resources/IonData/IonDataSectionName.cs)| Section String | Description | Unit | Data Type |
-|-|-|-|-|-|
+| [IonDataSectionName](https://github.com/CamecaAPT/cameca-customanalysis-interface/blob/main/Cameca.CustomAnalysis.Interface/Resources/IonData/IonDataSectionName.cs)| Section String | Description | Unit | Data Type | Notes |
+|-|-|-|-|-|-|
 | AmbientTemperature | "AmbTemp" | Ambient Temperature (C) | C | float |
 | ApexZ | "zApex" | Apex (nm) | nm | float |
 | CorrectedTimeOfFlight | "tofc" | Corrected Time of Flight (ns) | ns | float |
@@ -19,7 +19,7 @@ Availability of other sections is dependent upon inclusion in the APT file at th
 | ElapsedTime | "tElapsed" | Elapsed Time (s) | s | float |
 | EventNumber | "z" | Event # / 'Z' | | long |
 | FractureGuard | "FractureGuard" | FEC Count | | ulong |
-| IonType | "Ion Type" | A single byte integer encoding the type assigned to an ion. | | byte |
+| IonType | "Ion Type" | A single byte integer encoding the type assigned to an ion. | | byte | Index into `IIonData.Ions` to retrieve ion information. `255` encodes an ion that has had no ion type assigned. |
 | LaserPositionX | "laserx" | Laser Position X (µm) | µm | int |
 | LaserPositionY | "lasery" | Laser Position Y (µm) | µm | int |
 | LaserPositionZ | "laserz" | Laser Position Z (µm) | µm | int |
@@ -27,13 +27,13 @@ Availability of other sections is dependent upon inclusion in the APT file at th
 | MappedXAngle | "mappedXAngle" | Mapped X Angle (deg) | deg | float |
 | MappedYAngle | "mappedYAngle" | Mapped Y Angle (deg) | deg | float |
 | Mass | "Mass" | Mass to Charge State Ratio (Da) | Da | float |
-| Multiplicity | "Multiplicity" | Representation of Ions Per Pulse | | int |
+| Multiplicity | "Multiplicity" | Representation of Ions Per Pulse | | int | Contains the total number of recorded ion events for for a given pulse. Normally `1`, but for a sequence of records for a pulse with multiple recorded ions, the first ion record will have the total number of ions measures in that pulse, while the remaining records for that pulse will be `0`. <br/>Example: For 5 sequential pulses, the following number of ions were recorded per pulse: `{ 1, 1, 2, 3, 1 }`. This gives a total of 8 ions recorded over the 5 pulses. `Multiplicity` will report the following values for these 8 ion records: `{ 1, 1, 2, 0, 3, 0, 0, 1 }` |
 | Noise | "Noise" | Noise (ppm/ns) | ppm/ns | float |
 | Position | "Position" | Reconstructed Position (nm) | nm | System.Numerics.Vector3 |
 | Pressure | "Pres" | Pressure (torr) | torr | float |
-| Pulse | "pulse" | Pulse number | | float |
+| Pulse | "pulse" | Pulse number | | float | Combine with `PulsePrecisionDelta` to calculate real pulse number. Cast both to doubles and sum together. `double realPulseNumber = (double)Pulse + (double)PulsePrecisionDelta` |
 | PulseDelta | "Pulse Delta" | Delta Pulse is the number of pulses since the last event | | int |
-| PulsePrecisionDelta | "pulseDelta" | Difference between float and double of pulse | | short |
+| PulsePrecisionDelta | "pulseDelta" | Difference between float and double of pulse | | short | A precision adjustment to be used on combination with `Pulse` |
 | PulseFrequency | "freq" | Pulse Frequency (Hz) | Hz | float |
 | PulseVoltage | "Pulse Voltage" | Aperture Voltage (V) | V | float |
 | RawTimeOfFlight | "tof" | Raw Time of Flight (ns) | ns | float |
