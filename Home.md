@@ -7,7 +7,7 @@ To help with the basics of creating an extension, try the [Quick Start](https://
   - [Sections](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/IonData:-Sections)
   - [Reading and Writing](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/IonData:-Reading-and-Writing)
 * Reconstructions
-  - [Custom](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Reconstructions:-Custom)
+  - [Custom Reconstructions](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Reconstructions:-Custom)
 * Controls
   - [Properties Panel](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Controls:-Properties-Panel)
 * Infrastructure
