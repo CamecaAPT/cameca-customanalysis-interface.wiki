@@ -31,7 +31,37 @@ There *are* ways of accessing the full dataset from any position in the analysis
 # APT File
 At its core, IonData is a tool for accessing information directly out of the APT format reconstruction file. Each Analysis Tree has one opened APT format reconstruction file. This is the special source of the data in the Top Level ROI node. Methods of accessing data in the IonData object therefore roughly correspond to reading from the reconstruction APT file. There are references to section, similar to the section in the APT file format. The APT file must have a "Position" and "Mass" section. These are used to create the main 3D plot and mass spectrum histogram from which ranging is used over the mass/charge ratio data to define specific ion types. Notice that the IonData correspondingly has the same "Position" and "Mass" sections accessibly by default.
 
+# Sections
+Sections must have a unique name in the APT file. Sections in an analysis may be filtered to that region, but recall this is a filter over the Top Level ROI, which itself gets data from the APT file. This means that any data section read/written in an analysis is not a separate instance associated with that analysis instance. Regardless of location in the analysis tree, reading a section will return the same underlying data from the APT file.
+
+### Important Considerations
+Remember that multiple analysis instances can be created in an analysis tree. Each of these analysis might read from a custom section "CustomAnalysisData", but remember that both of these are reading/writing to the same singular "CustomAnalysisData" section in the underlying APT file. This is especially important as ROI regions can overlap. Therefore, the IonData from each analysis may contains some of the same ions in multiple analysis instances. If a section is written to from an analysis, the last analysis to write will overwrite other data.
+
+### Example
+- "CustomAnalysisData" is a section in an IonData containing 5 ions. It is composed of 5 integer values, all defaulting to 0.
+
+`0, 0, 0, 0, 0`
+- There are two ROIs, "ROI 1" and "ROI 2". "ROI 1" includes ion indices (0, 1, 2). "ROI 2" include ion indices (2, 3, 4). *Note that these overlap, and both contain ion index 2.*
+- A custom analysis writes the value '1' to "CustomAnalysisData".
+
+`1, 1, 1, 0, 0` *Note that only ions 0, 1, 2 are updated, as those are the ions upon with "ROI 1" is filtered. All other ions are left unchanged.*
+- Another instance of the custom analysis under "ROI 2" is run, and this instance writes the value 2.
+
+`1, 1, 2, 2, 2` *Note that ions 2, 3, 4 are updates, and 0, 1 are left unchanged as those are not considered by "ROI 2".*
+
+❗ **Ion 2 was overwritten despite inclusion in "ROI 1"** ❗
+- If "ROI 1" now reads the "CustomAnalysisData" section information, the output will no longer be the same as what was previously written in this analysis instance.
+
+`1, 1, 2`
+
+This is the most important aspect of IonData section data to remember. All section information for a unique name in the analysis tree represents the same data section in the data set. If it is necessary to have an entirely unique section of data for each created instance of an analysis, it is insufficient to just use a fixed string constant (like "CustomAnalysisData") or the string name of the custom analysis. To create a unique section for each created analysis instance, generate a unique identifier (possibly using either custom logic to increment a value or a globally unique identifier such as `Guid.NewGuid().ToString()`). Save this unique section name with the analysis instance data so the section data can be retrieved at a later time.
+
+❗ While IonData is roughly analogous to reading/writing to the APT file, it technically contains more metadata, and often does not provide all the data from the APT file if accessed in and ROI. It is basically a *simulated* APT file for a given ROI. However, it is very important to remember that all the information is still backed by a single APT file for the entire data set. ❗
+
 # Virtual Sections
 IonData can also contain "virtual" sections. These are sections that are not read from the APT file, but are added to the IonData object when the application is running to simplify data access. The most common example is the "IonTypes" section. This data does not exist in the APT file, rather it is calculated when the Analysis Tree is created, loaded, or when ranging information is changed. This information only exists in the application memory, but access is provided through the IonData object. This allows a single pattern of data access; when reading through the data sections, it is then possibly to read for example both position and ion type information without having to correlate the ions to a separate collection. This is important for large dataset where all the data in a section may not fit in memory and the section data is accessed in a series of blocks (or "chunks") instead of all at once. Ensuring that all sizes are the same when reading multiple sections could be difficult to keep reconciled, but when these virtual sections are accessible through IonData, this is all provided out of the box. Additionally, it is important when considering the IonData filtering functionality. By storing ion data as virtual sections rather than separate data structures, when the IonData is filtered through ROIs, the virtual sections are filtered as well. This means a developer doesn't have to keep track of which ions are included in the ROI region an correlate that to an unfiltered separate list.
 
 Due to these benefits, if storing any data that correlated to each ion, i.e. there exists one data record per ion, then it is strongly recommended to write it to IonData as a section. If it is data that may not be a good candidate for writing persistently to the APT file on save, then consider writing as a virtual section.
+
+# Saving
+When IonData section information is modified, it is not immediately update in the source reconstruction file. The source APT file is read into memory when the analysis tree is created or opened, and only written back out the APT file when the analysis tree is saved in AP Suite. If data is written to a section, or a section is added/deleted, etc, then the analysis tree is closed without saving, then no changes are made to the APT file.
