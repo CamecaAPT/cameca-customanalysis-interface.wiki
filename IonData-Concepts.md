@@ -1,5 +1,7 @@
 # Analysis Tree
-To fully understand the core IonData object, it is important to understand the Analysis Tree structure.
+The [IIonData](https://github.com/CamecaAPT/cameca-customanalysis-interface/blob/main/Cameca.CustomAnalysis.Interface/Resources/IonData/IIonData.cs) interface is the main object accessing reconstruction data. The implementing object exposes most information stored in the APT file associated with the current analysis tree.
+
+To fully understand the core IonData made available through the IIonData interface, it is important to first understand the Analysis Tree structure.
 
 ```
 Top Level ROI
