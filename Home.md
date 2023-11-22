@@ -1,7 +1,16 @@
 To help with the basics of creating an extension, try the [Quick Start](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Quick-Start) guide.
 
-* [Events](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Events)
-* [IonData](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/IonData)
-* [Menu](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Menu)
+# Table of Contents
 * [Quick Start](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Quick-Start)
-* [Registration & Initialization](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Registration-&-Initialization)
+* IonData
+  - [Concepts](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/IonData:-Concepts)
+  - [Sections](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/IonData:-Sections)
+  - [Reading and Writing](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/IonData:-Reading-and-Writing)
+* Reconstructions
+  - [Custom](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Reconstructions:-Custom)
+* Controls
+  - [Properties Panel](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Controls:-Properties-Panel)
+* Infrastructure
+  - [Events](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Infrastructure:-Events)
+  - [Menu](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Menu)
+  - [Registration & Initialization](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Infrastructure:-Registration-&-Initialization)
