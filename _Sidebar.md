@@ -5,7 +5,7 @@
   - [Sections](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/IonData:-Sections)
   - [Reading and Writing](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/IonData:-Reading-and-Writing)
 * Reconstructions
-  - [Custom Reconstructions](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Reconstructions:-Custom)
+  - [Custom Reconstructions](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Reconstructions:-Custom-Reconstructions)
 * Controls
   - [Properties Panel](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Controls:-Properties-Panel)
 * Infrastructure
