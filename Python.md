@@ -3,8 +3,8 @@ This is currently in pre-release will require a version of AP Suite greater than
 If you want to develop a Python extension, please contact CAMECA to discuss options for pre-release software for the purpose of development.
 
 A template exists for creating an extension that uses Anaconda to execute Python functions with data provided by AP Suite.
-Follow the Quick Start guide to ensure that Visual Studio and the .NET SDK are install on your computer. Proceed through installation of templates.
-Ensure that the latest pre-release template is installed by using a specific version number. Install Anaconda on your machine. This will be used as the Python runtime and provide optional environment isolation for your Python code.
+Follow the [Quick Start](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Quick-Start) guide to ensure that Visual Studio and the .NET SDK are install on your computer. Proceed through installation of templates.
+Ensure that the latest pre-release template is installed by using a specific version number. Install [Anaconda](https://www.anaconda.com/download) on your machine. This will be used as the Python runtime and provide optional environment isolation for your Python code.
 
 ```
 dotnet new install Cameca.Extensions.Templates::1.2.0-beta.2 --nuget-source https://pkgs.dev.azure.com/cameca/Extensions/_packaging/extensions-dev-preview/nuget/v3/index.json
