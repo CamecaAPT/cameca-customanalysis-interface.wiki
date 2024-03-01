@@ -77,6 +77,37 @@ dotnet pack /p:Version=1.0.0
 
 A file with your project name will be created, for example MyPythonExtension.nupkg. This file can be given to other user, where it can be installed in AP Suite though the Configuration > Extensions screen. See user guide for details.
 
+## Write data back to AP Suite
+Data can be written to AP Suite by writing or updating a `section`. Certain expected sections known to AP Suite are protected and are read-only. This mainly includes section names from the [following file](https://github.com/CamecaAPT/cameca-customanalysis-interface/blob/develop/Cameca.CustomAnalysis.Interface/Resources/IonData/IonDataSectionName.cs) in the common extension interface project. Other arbitrary section names can be used.
+```python
+import numpy as np
+
+def main(context):
+  # Create a column array with one uint16 value per record that will be used to encode ions phase
+  phase_id = np.zeros((context.ion_count, 1), dtype=np.uint16)
+
+  # Create or replace a "PhaseId" section
+  context.sections["PhaseId"] = phase_id
+```
+
+### Dedicated Analysis Data Section
+
+Note that these sections are global to the entire analysis tree in AP Suite. Any analysis can read or write these sections. A custom analysis is generally assumed to be able to be created multiple times in an analysis tree, so if a custom analysis write a section with a fixed name, then all copies of that analysis in the tree will overwrite the same data section.
+
+To allow a controlled method of data isolation per analysis, AP Suite will define a single unique section per custom analysis. This can be assumed to be isolated per copy of the analysis. We recommend using the section as the default place to store analysis data to avoid risks of another custom analysis overwriting your result. To facilitate this, read and write to the specially defined `context.sections.analysis_data` property.
+
+```python
+import numpy as np
+
+def main(context):
+  # Create a column array with one uint16 value per record that will be used to encode ions phase
+  phase_id = np.zeros((context.ion_count, 1), dtype=np.uint16)
+
+  # Write to the provided isolated analysis data section for the current copy of the analysis
+  context.sections.analysis_data = phase_id
+```
+
+
 ### Work in progress context diagram
 ```
 context
