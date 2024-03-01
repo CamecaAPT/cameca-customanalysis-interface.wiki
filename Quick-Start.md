@@ -7,7 +7,7 @@ This guide will walk you through getting started creating your first custom anal
 ### Install templates
 CAMECA has publish a few templates to help users quickly get started developing AP Suite extensions. To install the template package, open a command terminal (PowerShell or Command Prompt) and run the following.
 ```
-dotnet new install Cameca.Extensions.Templates --nuget-source https://www.myget.org/F/cameca-extensions-dev/api/v3/index.json
+dotnet new install Cameca.Extensions.Templates --nuget-source https://pkgs.dev.azure.com/cameca/Extensions/_packaging/extensions-dev-preview/nuget/v3/index.json
 ```
 
 <details>
