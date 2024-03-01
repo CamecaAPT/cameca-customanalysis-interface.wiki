@@ -1,5 +1,5 @@
-# Adapter Extension
-This is currently in pre-release will require a version of AP Suite greater than the current publicly available release 6.3.1.
+# Creating AP Suite Extensions Using Python
+This functionality is currently in pre-release will require a version of AP Suite greater than the current publicly available release 6.3.1.
 If you want to develop a Python extension, please contact CAMECA to discuss options for pre-release software for the purpose of development.
 
 A template exists for creating an extension that uses Anaconda to execute Python functions with data provided by AP Suite.
