@@ -4,20 +4,80 @@ If you want to develop a Python extension, please contact CAMECA to discuss opti
 
 A template exists for creating an extension that uses Anaconda to execute Python functions with data provided by AP Suite.
 Follow the Quick Start guide to ensure that Visual Studio and the .NET SDK are install on your computer. Proceed through installation of templates.
-Ensure that the latest pre-release template is installed by using a specific version number.
+Ensure that the latest pre-release template is installed by using a specific version number. Install Anaconda on your machine. This will be used as the Python runtime and provide optional environment isolation for your Python code.
 
 ```
 dotnet new install Cameca.Extensions.Templates::1.2.0-beta.2 --nuget-source https://pkgs.dev.azure.com/cameca/Extensions/_packaging/extensions-dev-preview/nuget/v3/index.json
 ```
 
+Users who run your extension will need their own local copy of Anaconda. When the Python extension is run, the location of the Anaconda installation will be attempted to be resolved on the user computer. If not located, a prompt with a download link to the Anaconda homepage for download will be displayed.
+
+## Create the extension
+
 In Visual Studio, create a new project and select the Custom Analysis (Python) template. On the first screen, ensure *Place solution and project in the same directory* is checked for the template to load correctly. They will in fact not be placed in the same directory, but this is a current template limitation. Fill out provided options and replace placeholder values.
 
 The extension can be compiled immediately. If AP Suite is installed *Just for me* in the default location, then it can be launched from Visual Studio by clicking run. The extension will be copied to the correct location and loaded.
 
-Try running AP Suite, opening an Analysis Tree, and finding and creating your custom analysis under the Custom Analysis section in the Analysis Tree context menu. Ensure that the analysis is created. A text box should be launched in the bottom panel of the application.
+Try running AP Suite, opening an Analysis Tree, and finding and creating your custom analysis under the Custom Analysis section in the Analysis Tree 
+context menu. Ensure that the analysis is created. A text box should be launched in the bottom panel of the application.
+
+## Add Python
 
 If everything works correction, return to Visual Studio. The entry point for the Python component will be under the PythonModules folder and be named the same as your analysis. There will be a `main` function with a `context` variable. This is the entry function that AP Suite will call, and AP Suite will inject a special context object for accessing data, and in some cases updating AP Suite. See below for more information regarding the `context` instance, or refer to the source in the Cameca.CustomAnalysis.PythonCore repository.
 
+Place all Python source files in this directory. When the extension is triggered or requires update, the main function with the provided context instance will be called. This extension optionally acts as a "Data Filter". From the main function, optionally return a collection of ion indices. The indicated ions defined by index will be selected and "returned" in AP Suite for further analysis. Try returning some indexes, then creating a new analysis from the Python custom analysis item in the Analysis Tree in AP Suite. For best performance, try to always return a numpy array of np.dtype=np.uint64
+
+Example: Return a random sample of ions from the data
+```python
+import numpy as np
+
+def main(context):
+  # Create a random number generator and seed for consistency of selection on re-runs
+  rng = np.random.default_rng(seed=0)
+
+  # Number of ions to randomly select
+  count = 10_000
+
+  # Use the provided context to ensure we don't select ions not avaialable
+  max_value = context.ion_count
+
+  # Generate a random sample of indices without repetition
+  indices = rng.choice(np.arange(0, max_value, dtype=np.uint64), size=count, replace=False)
+
+  # Return the random
+  return indices
+```
+
+## Configuration
+The template will have a root C# class with a "Properties" suffix. This is a basic class that can be used to populate the "Properties" pane in AP Suite. Follow the comment example from the template to add a configurable property. Currently, there is no advanced conversion from the AP Suite native .NET environment to Python, but basic data types should generally be converted properly. Adding properties for strings, numbers, or booleans should all generally work fine. These vales can be accessed in Python through `context.properties`
+
+Example:
+If the Properties class has a "Count" property, access the current value from the Python script with dot notation. The property name should match the C# class, and is case sensitive
+```python
+count = context.properties.Count
+```
+
+## Environment
+To ensure that users have any required 3rd party dependency libraries required to support the extension, use Anaconda environments. Recommend creating and distributing an environment by exporting a definition yml file.
+```
+conda env create -f environment.yml
+```
+Optionally manually remove the local machine specific `prefix:` as that is local to the generating computer, but it should be fine to leave it in as well. The name of the environment can also be set. Ensure that the very first line is the `name:` key so the extension can identify the environment.
+
+Note that the template includes a placeholder environment.yml file. If the `name` is set in this file, the provided environment will be used to run the extension. This file will be distributed with the extension. Recommend providing instructions for using this file to create any required environment on end user system.
+
+In the future the extension should be able to automatically create the environment if missing, so try to create an export of the environment where the Python code is tested and functions, replacing the placeholder environment.yml file.
+
+## Distribution
+Open a command line in the folderof the main C# project (note this is a level higher than the PythonModule folder where all your scripts should be placed). Pack the project into a NuGet file with the following. Replace Version. Version property should always be unique and incrementing for subsequent packaging.
+
+```
+dotnet pack /p:Version=1.0.0
+```
+
+A file with your project name will be created, for example MyPythonExtension.nupkg. This file can be given to other user, where it can be installed in AP Suite though the Configuration > Extensions screen. See user guide for details.
+
+### Work in progress context diagram
 ```
 context
 |
