@@ -1,5 +1,6 @@
 # Table of Contents
 * [Quick Start](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Quick-Start)
+* [Python](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Python)
 * IonData
   - [Concepts](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/IonData:-Concepts)
   - [Sections](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/IonData:-Sections)
