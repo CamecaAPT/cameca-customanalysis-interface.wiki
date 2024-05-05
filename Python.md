@@ -151,7 +151,7 @@ context
 |     |---> Points(positions: np.ndarray, color: Optional[Color] = None, visible: bool = True)
 |           |
 |           |---> positions: np.ndarray[shape=(n, 3), dtype=np.float32] (CAUTION: defaults are commonly np.float64, but this *must* be dtype=np.float32)
-|           |---> color: Color
+|           |---> color: [float, float, float, float] (a tuple(red,green,blue,alpha) where each is a float between 0 and 1)
 |           |---> visible: bool
 |
 |---> extents : Extents
