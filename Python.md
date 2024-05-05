@@ -121,6 +121,29 @@ context
 |           |---> name : str
 |           |---> data : list
 |
+|---> ions: list[IonInfo]
+|     |
+|     |---> IonInfo
+|           |
+|           |---> name : str
+|           |---> formula : dict[str, int] (keys are standard case-sensitive element abbreviations)
+|           |---> volume : float
+|           |---> count : int
+|
+|---> ranges: list[IonRanges]
+|     |
+|     |---> IonRanges
+|           |
+|           |---> name : str
+|           |---> formula : dict[str, int] (keys are standard case-sensitive element abbreviations)
+|           |---> volume : float
+|           |---> ranges : list[Range]
+|                 |
+|                 |---> Range
+|                       |
+|                       |---> min: float
+|                       |---> max: float
+|
 |---> ion_count : int
 |
 |---> extents : Extents
