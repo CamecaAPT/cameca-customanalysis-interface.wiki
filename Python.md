@@ -146,6 +146,14 @@ context
 |
 |---> ion_count : int
 |
+|---> chart: Mapping[str, Points] (chart maintains a mapping of objects to be displayed in the main chart. ex: context.chart["my_points"] = Points(...) )
+|     |
+|     |---> Points(positions: np.ndarray, color: Optional[Color] = None, visible: bool = True)
+|           |
+|           |---> positions: np.ndarray[shape=(n, 3), dtype=np.float32] (CAUTION: defaults are commonly np.float64, but this *must* be dtype=np.float32)
+|           |---> color: Color
+|           |---> visible: bool
+|
 |---> extents : Extents
 |     |
 |     |---> min : Vector
