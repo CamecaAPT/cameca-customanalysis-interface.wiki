@@ -1,0 +1,1 @@
+Python extensions can create point clouds or triangle mesh surfaces to be displayed in the main 3D chart.
