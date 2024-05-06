@@ -42,3 +42,92 @@ def main(context: pyapsuite.APSuiteContext) -> typing.Optional[typing.Iterable[i
 	context.chart["Triangle"] = pyapsuite.Surface(vertices, indices, color=transp_red)
 	return None
 ```
+
+## Controlling Visibility
+It may be desirable to support toggling visibility of the added objects in the main display from the Analysis Tree in AP Suite, similar to the functionality of Ion Types and ROIs. Unfortunately this can not be done from the single main Python file entry point due to the event based architecture. Additionally, while there is general extension support for adding this checkbox, there is currently no method for accessing this value through the Python extension library. As this can cause the visibility state to become out of sync, it is not included by default in the standard Python extension. By default, a Python extension manipulating the main 3D chart should manage object visibility itself.
+
+If the visibility toggle behavior is desired, copy the following code into the Python template extension project to add this support. This will do the following: when the checkbox is checked to enabled, all added chart objects will be set to visible. When checked to disabled, all chart object will be set to not visible. The state of the checkbox will not be considered when adding new objects to the chart.
+
+1. Open the Python template extension in Visual Studio.
+2. Create a new class named `ToggleMainChartVisiblityService.cs` in the `\Core` folder.
+3. Paste the following code into the `ToggleMainChartVisiblityService.cs` file, overwriting all other content.
+```csharp
+using Cameca.CustomAnalysis.Interface;
+using System.ComponentModel;
+using Prism.Events;
+using System;
+
+namespace PythonAnalysis1.Core;
+
+internal class ToggleMainChartVisiblityService
+{
+    private readonly IIdProvider idProvider;
+    private readonly IEventAggregator eventAggregator;
+    private readonly INodeVisibilityControlProvider nodeVisibilityControlProvider;
+    private readonly IMainChartProvider mainChartProvider;
+    private bool initialized = false;
+    private Guid? instanceId;
+
+    public ToggleMainChartVisiblityService(IIdProvider idProvider, IEventAggregator eventAggregator, INodeVisibilityControlProvider nodeVisibilityControlProvider, IMainChartProvider mainChartProvider)
+    {
+        this.idProvider = idProvider;
+        this.eventAggregator = eventAggregator;
+        this.nodeVisibilityControlProvider = nodeVisibilityControlProvider;
+        this.mainChartProvider = mainChartProvider;
+    }
+
+    private void OnVisibilityCheckboxChange(IChart3D chart, bool isChecked)
+    {
+        // This function can be modified as necessary to control visibility
+        // This simply attempts to toggle the visible state of all rendered items in the main chart on or off
+        foreach (var renderData in chart.DataSource)
+        {
+            renderData.IsVisible = isChecked;
+        }
+    }
+
+    public void Register(object instance)
+    {
+        this.instanceId = idProvider.Get(instance);
+        eventAggregator.SubscribeNodeAdded((NodeAddedEventArgs args) => {
+            if (nodeVisibilityControlProvider.Resolve(args.NodeId) is { } nodeVisibilityControl)
+            {
+                nodeVisibilityControl.IsEnabled = true;
+                nodeVisibilityControl.IsVisible = true;
+                nodeVisibilityControl.PropertyChanged += NodeVisibilityControl_PropertyChanged;
+            }
+            initialized = true;
+        }, (NodeAddedEventArgs args) => args.NodeId == instanceId.Value && !initialized);
+    }
+
+    private void NodeVisibilityControl_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (instanceId.HasValue
+            && e.PropertyName == nameof(INodeVisibilityControl.IsVisible)
+            && sender is INodeVisibilityControl nodeVisibilityControl
+            && mainChartProvider.Resolve(instanceId.Value) is { } mainChart)
+        {
+            OnVisibilityCheckboxChange(mainChart, nodeVisibilityControl.IsVisible);
+        }
+    }
+}
+```
+4. Open the file ending with `*Module.cs` and locate the `RegisterTypes` function. Add the following line.
+```diff
+public void RegisterTypes(IContainerRegistry containerRegistry)
+{
+  // Keep other content of this function, just add this one line somewhere in the function body
++  containerRegistry.Register<ToggleMainChartVisiblityService>();
+}
+```
+5. Open the file ending with `*Node.cs` and locate the class constructor. Modify the constructor signature by adding a `ToggleMainChartVisiblityService toggleMainChartVisiblityService` parameter, then add a `toggleMainChartVisiblityService.Register(this)` registration line.
+```diff
+-public PythonAnalysis1Node(IPyExecutor pyExecutor /* other services */) : base(services)
++public PythonAnalysis1Node(ToggleMainChartVisiblityService toggleMainChartVisiblityService, IPyExecutor pyExecutor /* other services */) : base(services)
+{
++  toggleMainChartVisiblityService.Register(this);
+  // Keep other code in the constructor
+}
+```
+
+After following these instructions, the Python extension will now have a checkbox that will toggle the visibility of any objects added to the main 3D chart from the Python extension.
