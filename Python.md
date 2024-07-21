@@ -10,7 +10,16 @@ Ensure that the latest pre-release template is installed by using a specific ver
 dotnet new install Cameca.Extensions.Templates::1.2.0-beta.2 --nuget-source https://pkgs.dev.azure.com/cameca/Extensions/_packaging/extensions-dev-preview/nuget/v3/index.json
 ```
 
+⚠️ The latest versions of Anaconda including new versions of Python may not always be supported by Cameca.CustomAnalysis.PythonCore dependency. The PythonCore library references [QuantConnect.pythonnet](https://www.nuget.org/packages/QuantConnect.pythonnet), which may need to be added and updated independently to a more recent version to support new versions of Python or Anaconda. A good faith effort will be made to keep the PythonCore updated with recent versions of this dependency. If the latest version of the pythonnet library is not functioning with a new version of Python or Anaconda, then try installing a previous Anaconda version, which can be found at this [Anaconda archive](https://repo.anaconda.com/archive/)
+
 Users who run your extension will need their own local copy of Anaconda. When the Python extension is run, the location of the Anaconda installation will be attempted to be resolved on the user computer. If not located, a prompt with a download link to the Anaconda homepage for download will be displayed.
+
+Beginning with PythonCore version 1.3, if Anaconda is not installed at the default location, a user can add a configuration file to point the appropriate directory. In the %LocalAppData%/CAMECA/AP Suite/Extensions folder, find the extension folder that uses Python. Add a file named `Cameca.CustomAnalysis.PythonCore.settings.json` with the following content.
+```json
+{
+  "AnacondaDirectory": "{path to the Anaconda installation *folder* containing the python.exe file}"
+}
+```
 
 ## Create the extension
 
