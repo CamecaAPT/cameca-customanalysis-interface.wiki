@@ -116,6 +116,29 @@ def main(context):
   context.sections.analysis_data = phase_id
 ```
 
+### Properties
+The context object has a field called "properties". This exposes values that can be edited in the Properties panel when the analysis is selected in AP Suite. To customize these values for your own extension, find the [{AnalysisName}Properties.cs](https://github.com/CamecaAPT/cameca-extensions-templates/blob/release/v1.2.0/Cameca.Extensions.Templates/PythonCustomAnalysis/ProjectNamePlaceholder/SanitizedNamePlaceholderProperties.cs) file in your extension. Use the example comment to add "Bindable Properties". These properties will be displayed in the analysis "Properties" window with appropriate editors generated for the data type. These can then be accessed from the Python extension.
+
+#### Example
+```csharp
+public class SanitizedNamePlaceholderProperties : BindableBase
+{
+    // Note the private backing variable and the public property that calls SetProperty when set
+    private int count;
+    [Display(Name = "Ion Count")]
+    public int Count
+    {
+        get => count;
+        set => SetProperty(ref count, value);
+    }
+}
+```
+
+```python
+def main(context):
+  # Note the capitalization: this is directly accessing the public property, so capitalization must match
+  print(context.properties.Count)
+```
 
 ### Work in progress context diagram
 ```
@@ -178,16 +201,19 @@ context
 |           |---> z : float
 |
 |---> elements : list[Element]
-      |
-      |---> Element
-            |
-            |---> name : str
-            |---> atomic_number : int
-            |---> isotopes : list[Isotope]
-                  |
-                  |---> Isotope
-                        |
-                        |---> name : str
-                        |---> mass_number : int
-                        |---> abundance : float
+|     |
+|     |---> Element
+|           |
+|           |---> name : str
+|           |---> atomic_number : int
+|           |---> isotopes : list[Isotope]
+|                 |
+|                 |---> Isotope
+|                       |
+|                       |---> name : str
+|                       |---> mass_number : int
+|                       |---> abundance : float
+|
+|---> properties : object
+      | * see Properties section above *
 ```
