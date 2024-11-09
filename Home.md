@@ -18,3 +18,4 @@ To help with the basics of creating an extension, try the [Quick Start](https://
   - [Events](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Infrastructure:-Events)
   - [Menu](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Menu)
   - [Registration & Initialization](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Infrastructure:-Registration-&-Initialization)
+* [Publishing](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Publishing)
