@@ -162,19 +162,16 @@ context
 |           |---> volume : float
 |           |---> count : int
 |
-|---> ranges: list[IonRanges]
+|---> ion_ranges: list[IonRange]
 |     |
-|     |---> IonRanges
+|     |---> IonRange
 |           |
 |           |---> name : str
 |           |---> formula : dict[str, int] (keys are standard case-sensitive element abbreviations)
 |           |---> volume : float
-|           |---> ranges : list[Range]
-|                 |
-|                 |---> Range
-|                       |
-|                       |---> min: float
-|                       |---> max: float
+|           |---> min : float
+|           |---> max : float
+|           |---> color : Color
 |
 |---> ion_count : int
 |
