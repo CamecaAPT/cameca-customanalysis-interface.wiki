@@ -7,7 +7,7 @@ Follow the [Quick Start](https://github.com/CamecaAPT/cameca-customanalysis-inte
 Ensure that the latest pre-release template is installed by using a specific version number. Install [Anaconda](https://www.anaconda.com/download) on your machine. This will be used as the Python runtime and provide optional environment isolation for your Python code.
 
 ```
-dotnet new install Cameca.Extensions.Templates::1.2.0-beta.2 --nuget-source https://pkgs.dev.azure.com/cameca/Extensions/_packaging/extensions-dev-preview/nuget/v3/index.json
+dotnet new install Cameca.Extensions.Templates::1.3.0-beta.0 --nuget-source https://pkgs.dev.azure.com/cameca/Extensions/_packaging/extensions-dev/nuget/v3/index.json
 ```
 
 ⚠️ The latest versions of Anaconda including new versions of Python may not always be supported by Cameca.CustomAnalysis.PythonCore dependency. The PythonCore library references [QuantConnect.pythonnet](https://www.nuget.org/packages/QuantConnect.pythonnet), which may need to be added and updated independently to a more recent version to support new versions of Python or Anaconda. A good faith effort will be made to keep the PythonCore updated with recent versions of this dependency. If the latest version of the pythonnet library is not functioning with a new version of Python or Anaconda, then try installing a previous Anaconda version, which can be found at this [Anaconda archive](https://repo.anaconda.com/archive/). The latest verified compatible version of Anaconda is `Anaconda3-2024.02-1-Windows-x86_64.exe`.
