@@ -18,3 +18,50 @@ class ViewModel
 ```xaml
 <Button Content={Binding ButtonName} Command={Binding ButtonCommand} />
 ```
+
+# Observability
+For the View to notify the ViewModel of changes (such as typing into editors), and for the ViewModel to update the View when data changes, the bound properties must be made "observable". At a technical level, the WPF framework accomplishes this using "change" events that are defined in a few standard interfaces.
+
+## [INotifyPropertyChanged Interface](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.inotifypropertychanged?view=net-6.0)
+The INotifyPropertyChanged interface defines a `PropertyChanged` event. This is the most common method of notification of changes between the View and ViewModel. The ViewModel should always implement this interface. (In the AP Suite extension infrastructure, the base classes implement this interface for you).
+
+## [INotifyCollectionChanged Interface](https://learn.microsoft.com/en-us/dotnet/api/system.collections.specialized.inotifycollectionchanged?view=net-6.0)
+The INotifyCollectionChanged interface defines a `CollectionChanged` event. This is used to perform partial updates to collections. While it can be possible to define a basic List property in the ViewModel and fire the `INotifyPropertyChanged.PropertyChanged` event when the list is changed, this applies to the List as a whole. To WPF, this will indicate that the entire list has been changed, and everything associated with that list will be re-rendered. If the property is instead a collection that implements `INotifyCollectionChanged`, the `CollectionChanged` event can notify WPF of exactly what change was made, so only the changed items in question need to be re-rendered. In practice, in nearly always is sufficient to simply use [`ObservableCollection<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.objectmodel.observablecollection-1?view=net-6.0) in places where one would otherwise expose a public `List<T>` or `T[]` array property. This can be used in the same way as the more standard collections, except that methods such as `.Clear`, `.Add`, or `.Remove` will automatically fire the `INotifyCollectionChanged.CollectionChanged` event to notify the View of what specific item has changed.
+
+For example, if creating a `Table` control with many rows, it would be possible to bind to a basic `List<T>`. If a row is added, it would be possible to manaually first the ViewModel `INotifyPropertyChanged.PropertyChanged` event to notify the `Table` that the content has changed. Then WPF would replace and re-render the _entire_ table.
+
+If instead an `ObservableCollection<T>` is used, when the same code adds a row, instead of the entire property being marked as changed, instead the `INotifyCollectionChanged.CollectionChanged` fired by the `ObservableCollection<T>` will notify WPF that only the specific row was added, and a re-render will apply to _only_ the added table row, leaving the rest of the table untouched.
+
+As general rule of thumb, any time a public property in the ViewModel is a collection, and is being used to populate a control in the View that accepts a collection (e.g. Table, ListView, etc), then an ObservableCollection<T> should be used.
+
+Note than in the AP Suite extension infrastructure, the provided charting controls all accept collections. The charts generally allow rendering multiple plots or datasets in the same charts (multiple lines, different point clouds, interactive controls, etc). To manage this efficiently, chart bindings should nearly always be bound to `ObservableCollection<IRenderData>` properties. Adding `IRenderData` instances to this collection will render them in the chart without having to touch other parts of the displayed chart data. Likewise, use `.Clear()` to clear the chart of all displayed data.\
+
+## [ICommand Interface](https://learn.microsoft.com/en-us/dotnet/api/system.windows.input.icommand?view=net-6.0)
+INotifyPropetyChanged and INotifyCollectionChanged both are designed to support "two-way binding". The change events notify the ViewModel if the View changes (e.g. a user types into a text box) and notify the View if the ViewModel changes (e.g. the chart data is programmatically changed). These both work well for persistent state that is displayed in the view.
+
+The ICommand interface is used for triggered actions from the View that are not related to specific state. The most basic example is a Button control. When the button is clicked, the ViewModel needs to be aware of the one-time "command" action.
+
+This is accomplished with public properties in the ViewModel that implement the ICommand inteface. The ViewModel exposes a public property implementing ICommand, and a control in the View binds to that command property. When the View triggers the command, the associated code is executed in the ViewModel.
+
+In practice, this is usually accomplished with instance of a class such as [RelayCommand](https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/relaycommand) in a supporting dependency such as MVVM Toolkit that implements the ICommand interface. This dependency is included by default with other AP Suite extension dependencies. The RelayCommand is created with a reference to a specific method, and when the command is executed, the associated function is run.
+
+```csharp
+public ViewModel
+{
+  public RelayCommand ButtonActionCommand { get; }
+
+  public ViewModel()
+  {
+    ButtonActionCommand = new RelayCommand(ButtonAction);
+  }
+
+  private void ButtonAction()
+  {
+    // This method is called when the ButtonActionCommand property is executed
+  }
+}
+```
+
+```xaml
+<Button Content="Call ButtonAction" Command={Binding ButtonActionCommand} />
+```
