@@ -137,3 +137,100 @@ public class ViewModel : ObservableObject
 ```
 
 This dramatically simplifies implementing observable properties. This is a common and acceptable way of implementing the ViewModel properties.
+
+## Minimal code using MVVM Toolkit source generators
+While the simple implementation with the base class can be sufficient, even this approach includes additional boilerplate code and duplication. With multiple observable properties, this approach that required explicit backing fields and a SetProperty setter implementation for each property can still become more verbose than necessary. Notably, the public property will always take the same form.
+```csharp
+private object backingField;
+
+// This will always have the same structure, only the name and datatype will change, both of which can be identified by looking at the backing field.
+public object BackingField
+{
+    get => backingField;
+    set => SetProperty(ref backingField, value);
+}
+```
+
+Recognizing this, [C# source generators](https://devblogs.microsoft.com/dotnet/introducing-c-source-generators/) can be leverages to simplify this code even further. MVVM Toolkit provides [source generators](https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/generators/overview) that can be used to simplify ViewModel implementations. This can be used to implement observable properties by only defining the private backing field and applying the [ObservableProperty] attribute which will automatically generate the public property implementation using the information of the field type and name as noted above. The [RelayCommand] attribute applied to methods can also be used to automatically generate the public Command property necessary for binding the view. Note that to use these attributes, the class must both derive from ObservableObject and be made partial with the [`partial`](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/partial-classes-and-methods) keyword.
+
+An example to demonstrate how this can simply a complex ViewModel
+```csharp
+public class ViewModel : ObservableObject
+{
+    private string? parameter1 = null;
+    public string? Parameter1
+    {
+        get => parameter1;
+        set => SetProperty(ref parameter1, value);
+    }
+
+    private bool parameter2 = false;
+    public bool Parameter2
+    {
+        get => parameter2;
+        set => SetProperty(ref parameter2, value);
+    }
+
+    private double parameter3 = 0d;
+    public double Parameter3
+    {
+        get => parameter3;
+        set => SetProperty(ref parameter3, value);
+    }
+
+    public RelayCommand VaidateParametersCommand { get; }
+
+    public ViewModel()
+    {
+        VaidateParametersCommand = new RelayCommand(VaidateParameters);
+    }
+
+    private void VaidateParameters()
+    {
+        // Validate the parameters
+    }
+}
+```
+
+```xaml
+<TextBox Text="{Binding Parameter1}" />
+<CheckBox IsChecked="{Binding Parameter2}" />
+<TextBox Text="{Binding Parameter3}" />
+
+<Button Content="Validate" Command="{Binding VaidateParametersCommand}" />
+```
+
+The above code can be simplified using source generators. The following is equivalent to the code above
+```csharp
+public partial class ViewModel : ObservableObject
+{
+    [ObservableProperty]
+    private string? parameter1 = null;
+
+    [ObservableProperty]
+    private bool parameter2 = false;
+
+    [ObservableProperty]
+    private double parameter3 = 0d;
+
+    [RelayCommand]
+    private void VaidateParameters()
+    {
+        // Validate the parameters
+    }
+}
+```
+
+```xaml
+<TextBox Text="{Binding Parameter1}" />
+<CheckBox IsChecked="{Binding Parameter2}" />
+<TextBox Text="{Binding Parameter3}" />
+
+<Button Content="Validate" Command="{Binding VaidateParametersCommand}" />
+```
+
+The public properties with the upper-case names are generated, and a public RelayCommand is generated for the associated method with a "Command" suffix applied to the method name.
+
+While this source generation can come with some trade-offs (some may find the lack of generated code in the same file and the concept of partial classes entirely confusing or unnecessarily unclear), the resulting ViewModel code reduces extra code and duplication, potentially making it easier to see multiple observable properties at a glance, avoid mistakes in linking properties to the correct backing fields that can cause confusion when properties then don't appear to update correctly, simplify refactoring code, and generally allow for a focus on logic rather than writing framework code. For these reasons, the AP Suite extensions template utilize these source generators by default.
+
+If a developer finds this confusing and prefers to explicitly write the observability code, they are able to do so by removing these generator attribute and implementing the necessary code themselves as indicated in the sections above.
