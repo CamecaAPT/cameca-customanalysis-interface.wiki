@@ -65,3 +65,75 @@ public ViewModel
 ```xaml
 <Button Content="Call ButtonAction" Command={Binding ButtonActionCommand} />
 ```
+
+# Simplifying Observability
+## Base Manual Implementation
+It is possible to implement all these interfaces and wire up event notifications manually. However, to do so correctly can get quite verbose for even a single observable property. Take for example a public string property called `Name` that we want to bind to a `TextBox` in the view to type a name into. To make this observable completely manually, we can do the following.
+
+```csharp
+public class ViewModel : INotifyPropertyChanged
+{
+    // Backing variable to store the Name property value
+    private string? name = null;
+
+    // Public property that implements "observablility"
+    public string? Name
+    {
+        // get returns the current value of the backing field
+        get => name;
+        // set calls SetProperty with a reference to the backing field, the new value for comparison and update of backing field, and the name of the public property for the PropertyChanged event
+        set => SetProperty(ref name, value, nameof(Name));
+    }
+
+    // The PropertyChanged event required by the INotifyPropertyChanged interface
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    // Helper method to invoke the PropertyChanged event if a property value has been changed
+    private bool SetProperty<T>(ref T field, T newValue, string? propertyName = null)
+    {
+        // Use the default equality comperer to check if the new value differs from the existing value
+        if (EqualityComparer<T>.Default.Equals(field, newValue))
+        {
+            // If the new value is the same, do not fire the PropertyChanged event
+            return false;
+        }
+
+        // Update the backing field passed to this method by reference
+        field = newValue;
+
+        // Fire the PropertyChanged event with the property name of the property that has been changed
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
+        return true;
+    }
+}
+```
+
+```xaml
+<TextBox Text={Binding Name} />
+```
+
+## Simplifying Observability with MVVM Toolkit ObservableObject
+This can clearly get quite verbose to set up for each ViewModel and bound public property, especially if there are multiple different views in the application. To simplify the code, libraries such as the included MVVM Toolkit provide base classes and other tooling to simplify the setup. The most basic is [ObservableObject](https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/observableobject). This base class implements the `INotifyPropertyChanged` interface to eliminate additional setup in each class.
+
+The example above can be simplified using this base class.
+```csharp
+public class ViewModel : ObservableObject
+{
+    // Backing variable to store the Name property value
+    private string? name = null;
+
+    // Public property that implements "observablility"
+    public string? Name
+    {
+        // get returns the current value of the backing field
+        get => name;
+        // set calls SetProperty with a reference to the backing field, the new value for comparison and update of backing field, and the name of the public property for the PropertyChanged event
+        // Note that the SetProperty implementation in ObservableObject includes [CallerMemberName] for the SetProperty propertyName paramter, so if not provided, the name of the calling property will be set
+        // This means that we don't need to manually pass nameof(Name), instead leaving this optional paramter blank will automatically use the correct name of the property.
+        set => SetProperty(ref name, value);
+    }
+}
+```
+
+This dramatically simplifies implementing observable properties. This is a common and acceptable way of implementing the ViewModel properties.
