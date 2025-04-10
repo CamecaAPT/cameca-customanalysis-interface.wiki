@@ -185,7 +185,7 @@ public class ViewModel : ObservableObject
         VaidateParametersCommand = new RelayCommand(VaidateParameters);
     }
 
-    private void VaidateParameters()
+    private void ValidateParameters()
     {
         // Validate the parameters
     }
@@ -197,7 +197,7 @@ public class ViewModel : ObservableObject
 <CheckBox IsChecked="{Binding Parameter2}" />
 <TextBox Text="{Binding Parameter3}" />
 
-<Button Content="Validate" Command="{Binding VaidateParametersCommand}" />
+<Button Content="Validate" Command="{Binding ValidateParametersCommand}" />
 ```
 
 The above code can be simplified using source generators. The following is equivalent to the code above
@@ -214,7 +214,7 @@ public partial class ViewModel : ObservableObject
     private double parameter3 = 0d;
 
     [RelayCommand]
-    private void VaidateParameters()
+    private void ValidateParameters()
     {
         // Validate the parameters
     }
@@ -226,7 +226,7 @@ public partial class ViewModel : ObservableObject
 <CheckBox IsChecked="{Binding Parameter2}" />
 <TextBox Text="{Binding Parameter3}" />
 
-<Button Content="Validate" Command="{Binding VaidateParametersCommand}" />
+<Button Content="Validate" Command="{Binding ValidateParametersCommand}" />
 ```
 
 The public properties with the upper-case names are generated, and a public RelayCommand is generated for the associated method with a "Command" suffix applied to the method name.
