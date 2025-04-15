@@ -15,6 +15,6 @@ In AP Suite, open *Configuration* > *Extensions*. Click the following icon next 
 On your computer, browse to the *.nupkg file to install. Restart AP Suite to trigger the Extension Installer application to apply the changes.
 
 # Build Package Locally
-Open the extension for development in Visual Studio, from the "Solution Explorer" panel, right click the top-level solution and select "Open in Terminal". In the opened terminal panel ("Developer PowerShell" by default), enter the following command to build and package your extension into a *.nupkg file. Enter the desired version ("v{number}.{number}.{number}") and a path to where the output files should be saved where indicated.
+Open the extension for development in Visual Studio, from the "Solution Explorer" panel, right click the top-level solution and select "Open in Terminal". In the opened terminal panel ("Developer PowerShell" by default), enter the following command to build and package your extension into a *.nupkg file. Enter the desired version ("{number}.{number}.{number}") and a path to where the output files should be saved where indicated.
 `dotnet pack --configuration Release --property:Version={version} --property:PackageOutputPath={output_location}`
 When finished, navigate to output location to find the compiled *.nupkg extension file. Install this file in AP Suite as indicated above.
