@@ -18,3 +18,10 @@ On your computer, browse to the *.nupkg file to install. Restart AP Suite to tri
 Open the extension for development in Visual Studio, from the "Solution Explorer" panel, right click the top-level solution and select "Open in Terminal". In the opened terminal panel ("Developer PowerShell" by default), enter the following command to build and package your extension into a *.nupkg file. Enter the desired version ("{number}.{number}.{number}") and a path to where the output files should be saved where indicated.
 `dotnet pack --configuration Release --property:Version={version} --property:PackageOutputPath={output_location}`
 When finished, navigate to output location to find the compiled *.nupkg extension file. Install this file in AP Suite as indicated above.
+
+## With C++ Project
+If your extension includes a reference to a local C++ project, the above instructions will not work, as the `dotnet` command line tool can not be used to build a C++ project. Instead, the build and pack steps must be performed separately with the correct tools.
+
+From Windows start menu, open "Developer Command Prompt for VS 2022". This terminal is configured with paths to the correct build tools such as MsBuild.exe. In the command prompt, navigate to the directory of your extension solution. The following command can then be run to build a solution that includes a C++ project, then upon success packages the extension project into a NuGet package. Note that the *.csproj file of your extension should now be explicitly referenced (and is usually in a subdirectory, so `{csproj_file}` should usually look something like `".\ExtensionName\ExtensionName.csproj"`. It is also important to specify `{version}` twice to be included in each command. The first inclusion in the build command encodes the version into the compiled DLL itself, while the second reference includes the version in the NuGet package metadata and filename.
+
+`msbuild /t:Build /p:Configuration=Release /p:Platform=x64 /p:Version={version} && dotnet pack "{csproj_file}" --no-build /p:Version={version} /p:Platform=x64 /p:IncludeSymbols=False --output "{output_location}"`
