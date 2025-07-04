@@ -3,6 +3,7 @@
 * [Basic Custom Analysis](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Basic-Custom-Analysis)
 * Python
   - [Python](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Python)
+  - [Configuration](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Python:-Configuration)
   - [Main Chart](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Python:-Main-Chart)
   - [Grid 3D](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Python:-Grid-3D)
 * IonData
