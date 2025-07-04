@@ -1,25 +1,38 @@
 # Creating AP Suite Extensions Using Python
-This functionality is currently in pre-release will require a version of AP Suite greater than the current publicly available release 6.3.1.
-If you want to develop a Python extension, please contact CAMECA to discuss options for pre-release software for the purpose of development.
 
 A template exists for creating an extension that uses Anaconda to execute Python functions with data provided by AP Suite.
 Follow the [Quick Start](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Quick-Start) guide to ensure that Visual Studio and the .NET SDK are install on your computer. Proceed through installation of templates.
-Ensure that the latest pre-release template is installed by using a specific version number. Install [Anaconda](https://www.anaconda.com/download) on your machine. This will be used as the Python runtime and provide optional environment isolation for your Python code.
 
+Ensure that the latest templates are installed.
 ```
-dotnet new install Cameca.Extensions.Templates::1.3.0-beta.0 --nuget-source https://pkgs.dev.azure.com/cameca/Extensions/_packaging/extensions-dev/nuget/v3/index.json
+dotnet new install Cameca.Extensions.Templates --nuget-source https://pkgs.dev.azure.com/cameca/Extensions/_packaging/extensions-dev/nuget/v3/index.json
 ```
 
-⚠️ The latest versions of Anaconda including new versions of Python may not always be supported by Cameca.CustomAnalysis.PythonCore dependency. The PythonCore library references [QuantConnect.pythonnet](https://www.nuget.org/packages/QuantConnect.pythonnet), which may need to be added and updated independently to a more recent version to support new versions of Python or Anaconda. A good faith effort will be made to keep the PythonCore updated with recent versions of this dependency. If the latest version of the pythonnet library is not functioning with a new version of Python or Anaconda, then try installing a previous Anaconda version, which can be found at this [Anaconda archive](https://repo.anaconda.com/archive/). The latest verified compatible version of Anaconda is `Anaconda3-2024.02-1-Windows-x86_64.exe`.
+⚠️ The latest versions of Python may not always be supported by Cameca.CustomAnalysis.PythonCore dependency. The PythonCore library references [QuantConnect.pythonnet](https://www.nuget.org/packages/QuantConnect.pythonnet), which may need to be added and updated independently to a more recent version to support new versions of Python or Anaconda. A good faith effort will be made to keep the PythonCore updated with recent versions of this dependency. If the latest version of the pythonnet library is not functioning with a new version of Python or Anaconda, then try installing a previous version by finding your distributions archive of earlier releases.
 
-Users who run your extension will need their own local copy of Anaconda. When the Python extension is run, the location of the Anaconda installation will be attempted to be resolved on the user computer. If not located, a prompt with a download link to the Anaconda homepage for download will be displayed.
+## Migration
+Ealier versions of the Python core library only supported Anaconda Python distributions. Beginning with version 1.6.0, this Anaconda specific registration has been deprecated, and a new system has been implemented that can support a normal Python installation, while still providing enough configuration options to continue to support an Anaconda distributio if desired. This takes advantage of new extension features to register custom configuration menus in AP Suite. To upgrade a previous Python extension to use this new approach, local the file ending with *Module.cs and make the following changes in the indicated methods. The name passed to `InitializePythonDistribution` will be the label used in the AP Suite Configuration menu.
 
-Beginning with PythonCore version 1.3, if Anaconda is not installed at the default location, a user can add a configuration file to point the appropriate directory. In the %LocalAppData%/CAMECA/AP Suite/Extensions folder, find the extension folder that uses Python. Add a file named `Cameca.CustomAnalysis.PythonCore.settings.json` with the following content.
-```json
+```diff
+public class CustomAnalysisModule : IModule
 {
-  "AnacondaDirectory": "{path to the Anaconda installation *folder* containing the python.exe file}"
+    public void RegisterTypes(IContainerRegistry containerRegistry)
+    {
+-        var envFilePath = Path.Join(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), "environment.yml");
+-        containerRegistry.RegisterAnacondaDistribution(envFilePath: envFilePath, fallbackToBase: true);
++        containerRegistry.RegisterPythonDistribution();
+    }
+
+    public void OnInitialized(IContainerProvider containerProvider)
+    {
++        containerProvider.InitializePythonDistribution("Custom Analysis - Python Options");
+    }
 }
 ```
+
+## Configuration
+
+Extensions with this change will no longer automatically detect Python on the user machine. This proved to be a brittle solution and provided no recourse if the Python distribution on the machine was not configured exactly as expected. See the [Configuration](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Python:-Configuration) page for user instructions on setting up the Python environment for an extension.
 
 ## Create the extension
 
