@@ -17,6 +17,15 @@ It is expected that the user has Python installed on the computer before followi
 
 In most cases, this should be sufficient configuration, and you may begin use of the Python extension. For more details on the configuration process, see below.
 
+***
+
+⚠️ The default virtual environment location is inside the extension installation directory. This means that when a Python extension is updated, the virtual environment will be deleted. This is intentional to be safe, as updates to the extension may include changes to the requirements.txt file listing 3rd party dependencies or versions which may no longer be compatible. With no way to reliably check this, it is safer to have users recreate the virtual environment after updating the extension.
+
+**After each extension update, open the options, click "Try Auto-Create Virtual Environment", and run "Create" again.**
+
+***
+
+
 ## Python Configuration Details
 ### Try Auto-Detect Python
 Start by clicking *Try Auto-Detect Python*. This will attempt to locate one or more existing installation of Python on your computer. When a selection is made, it will populate the relevant options and display the next step if necessary.
