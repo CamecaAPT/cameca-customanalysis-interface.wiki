@@ -73,13 +73,13 @@ The template includes a Properties/launchSettings.json file that defines what is
 Open up an analysis of your choice. Right click on the Top-Level Node or on and ROI, and from the _Custom Analysis_ submenu you should now see your "Ion Count" analysis. Select and create an instance of this analysis. Enter a name and click OK. You should have a mostly empty screen with a run button in the upper left corner and an empty properties view below.
 
 ### Implementation
-Close AP Suite and return to Visual Studio. Now that we know the extension runs, let's implement a very simply analysis.
+Close AP Suite and return to Visual Studio. Now that we know the extension runs, let's implement a very simple analysis.
 
 In the Solution Explorer panel, you should have a IonCountAnalysisAnalysis.cs (you may not want to name your projects with an "Analysis" suffix, or perhaps change the name of this file).
 
-There is an empty Run method that we need to fill in. In this simplified template, there are three input parameters. IIonData is the main source of information about the currently selected ions (either all information, or limited if the analysis is applied to an interface subgroup or ROI). The options class is another file that you can use to expose parameters to control the analysis when running in AP Suite. We will not be using it for this example. Finally, the IViewBuilder is the special parameter for the Tab View template that provides a method of creating simply displays without more complicated user interface definition markup.
+There is an empty Run method that we need to fill in. In this simplified template, there are three input parameters. IIonData is the main source of information about the currently selected ions (either all information, or limited if the analysis is applied to an interface subgroup or ROI). The options class is another file that you can use to expose parameters to control the analysis when running in AP Suite. We will not be using it for this example. Finally, the IViewBuilder is the special parameter for the Tab View template that provides a method of creating simple displays without more complicated user interface definition markup.
 
-We'll first make a simply class to represent rows in our table.
+We'll first make a simple class to represent rows in our table.
 ```csharp
 public class IonCountRow
 {
