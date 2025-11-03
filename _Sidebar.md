@@ -1,6 +1,7 @@
 # Table of Contents
 * [Quick Start](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Quick-Start)
 * [Basic Custom Analysis](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Basic-Custom-Analysis)
+* [Segmented ROIs](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Segmented-ROIs)
 * Python
   - [Python](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Python)
   - [Configuration](https://github.com/CamecaAPT/cameca-customanalysis-interface/wiki/Python:-Configuration)
